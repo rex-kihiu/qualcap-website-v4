@@ -1,0 +1,816 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: company
+    description: Company info
+  - name: products
+    description: Products
+  - name: projects
+    description: Projects gallery
+  - name: team
+    description: Team members
+  - name: testimonials
+    description: Testimonials
+  - name: certifications
+    description: Certifications
+  - name: quotes
+    description: Quote requests
+  - name: admin
+    description: Admin auth & analytics
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /admin/login:
+    post:
+      operationId: adminLogin
+      tags: [admin]
+      summary: Admin login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminLoginInput"
+      responses:
+        "200":
+          description: Logged in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminSession"
+        "401":
+          description: Invalid password
+
+  /admin/analytics:
+    get:
+      operationId: getAdminAnalytics
+      tags: [admin]
+      summary: Analytics summary
+      security:
+        - adminKey: []
+      responses:
+        "200":
+          description: Analytics summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalyticsSummary"
+
+  /analytics/pageview:
+    post:
+      operationId: recordPageView
+      tags: [admin]
+      summary: Record a page view
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PageViewInput"
+      responses:
+        "204":
+          description: Recorded
+
+  /company:
+    get:
+      operationId: getCompanyInfo
+      tags: [company]
+      summary: Get company info
+      responses:
+        "200":
+          description: Company info
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CompanyInfo"
+    patch:
+      operationId: updateCompanyInfo
+      tags: [company]
+      summary: Update company info
+      security:
+        - adminKey: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CompanyInfoUpdate"
+      responses:
+        "200":
+          description: Updated company info
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CompanyInfo"
+
+  /products:
+    get:
+      operationId: listProducts
+      tags: [products]
+      summary: List products
+      responses:
+        "200":
+          description: List of products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Product"
+    post:
+      operationId: createProduct
+      tags: [products]
+      summary: Create product
+      security:
+        - adminKey: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductInput"
+      responses:
+        "201":
+          description: Created product
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+
+  /products/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    get:
+      operationId: getProduct
+      tags: [products]
+      summary: Get product by id
+      responses:
+        "200":
+          description: Product
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateProduct
+      tags: [products]
+      summary: Update product
+      security:
+        - adminKey: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductUpdate"
+      responses:
+        "200":
+          description: Updated product
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+    delete:
+      operationId: deleteProduct
+      tags: [products]
+      summary: Delete product
+      security:
+        - adminKey: []
+      responses:
+        "204":
+          description: Deleted
+
+  /projects:
+    get:
+      operationId: listProjects
+      tags: [projects]
+      summary: List projects
+      responses:
+        "200":
+          description: List of projects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Project"
+    post:
+      operationId: createProject
+      tags: [projects]
+      summary: Create project
+      security:
+        - adminKey: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProjectInput"
+      responses:
+        "201":
+          description: Created project
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+
+  /projects/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    patch:
+      operationId: updateProject
+      tags: [projects]
+      summary: Update project
+      security:
+        - adminKey: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProjectUpdate"
+      responses:
+        "200":
+          description: Updated project
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+    delete:
+      operationId: deleteProject
+      tags: [projects]
+      summary: Delete project
+      security:
+        - adminKey: []
+      responses:
+        "204":
+          description: Deleted
+
+  /team:
+    get:
+      operationId: listTeamMembers
+      tags: [team]
+      summary: List team members
+      responses:
+        "200":
+          description: List of team members
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TeamMember"
+    post:
+      operationId: createTeamMember
+      tags: [team]
+      summary: Create team member
+      security:
+        - adminKey: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TeamMemberInput"
+      responses:
+        "201":
+          description: Created team member
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TeamMember"
+
+  /team/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    patch:
+      operationId: updateTeamMember
+      tags: [team]
+      summary: Update team member
+      security:
+        - adminKey: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TeamMemberUpdate"
+      responses:
+        "200":
+          description: Updated team member
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TeamMember"
+    delete:
+      operationId: deleteTeamMember
+      tags: [team]
+      summary: Delete team member
+      security:
+        - adminKey: []
+      responses:
+        "204":
+          description: Deleted
+
+  /testimonials:
+    get:
+      operationId: listTestimonials
+      tags: [testimonials]
+      summary: List testimonials
+      responses:
+        "200":
+          description: List of testimonials
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Testimonial"
+    post:
+      operationId: createTestimonial
+      tags: [testimonials]
+      summary: Create testimonial
+      security:
+        - adminKey: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TestimonialInput"
+      responses:
+        "201":
+          description: Created testimonial
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Testimonial"
+
+  /testimonials/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    patch:
+      operationId: updateTestimonial
+      tags: [testimonials]
+      summary: Update testimonial
+      security:
+        - adminKey: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TestimonialUpdate"
+      responses:
+        "200":
+          description: Updated testimonial
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Testimonial"
+    delete:
+      operationId: deleteTestimonial
+      tags: [testimonials]
+      summary: Delete testimonial
+      security:
+        - adminKey: []
+      responses:
+        "204":
+          description: Deleted
+
+  /certifications:
+    get:
+      operationId: listCertifications
+      tags: [certifications]
+      summary: List certifications
+      responses:
+        "200":
+          description: List of certifications
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Certification"
+    post:
+      operationId: createCertification
+      tags: [certifications]
+      summary: Create certification
+      security:
+        - adminKey: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CertificationInput"
+      responses:
+        "201":
+          description: Created certification
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Certification"
+
+  /certifications/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    delete:
+      operationId: deleteCertification
+      tags: [certifications]
+      summary: Delete certification
+      security:
+        - adminKey: []
+      responses:
+        "204":
+          description: Deleted
+
+  /quotes:
+    get:
+      operationId: listQuoteRequests
+      tags: [quotes]
+      summary: List quote requests
+      security:
+        - adminKey: []
+      responses:
+        "200":
+          description: List of quote requests
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/QuoteRequest"
+    post:
+      operationId: createQuoteRequest
+      tags: [quotes]
+      summary: Submit a quote request
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/QuoteRequestInput"
+      responses:
+        "201":
+          description: Created quote request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QuoteRequest"
+
+components:
+  securitySchemes:
+    adminKey:
+      type: apiKey
+      in: header
+      name: x-admin-key
+
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    AdminLoginInput:
+      type: object
+      required: [password]
+      properties:
+        password:
+          type: string
+
+    AdminSession:
+      type: object
+      required: [key]
+      properties:
+        key:
+          type: string
+
+    AnalyticsSummary:
+      type: object
+      required: [totalPageViews, totalQuoteRequests, popularPages]
+      properties:
+        totalPageViews:
+          type: integer
+        totalQuoteRequests:
+          type: integer
+        popularPages:
+          type: array
+          items:
+            $ref: "#/components/schemas/PopularPage"
+
+    PopularPage:
+      type: object
+      required: [path, views]
+      properties:
+        path:
+          type: string
+        views:
+          type: integer
+
+    PageViewInput:
+      type: object
+      required: [path]
+      properties:
+        path:
+          type: string
+
+    CompanyInfo:
+      type: object
+      required:
+        - id
+        - name
+        - slogan
+        - established
+        - address
+        - whatsappNumber
+        - secondaryPhone
+        - email
+        - mission
+        - vision
+        - aboutStory
+        - facebookUrl
+        - instagramUrl
+        - tiktokUrl
+        - brochureUrl
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        slogan: { type: string }
+        established: { type: string }
+        address: { type: string }
+        whatsappNumber: { type: string }
+        secondaryPhone: { type: string }
+        email: { type: string }
+        mission: { type: string }
+        vision: { type: string }
+        aboutStory: { type: string }
+        facebookUrl: { type: ["string", "null"] }
+        instagramUrl: { type: ["string", "null"] }
+        tiktokUrl: { type: ["string", "null"] }
+        brochureUrl: { type: ["string", "null"] }
+
+    CompanyInfoUpdate:
+      type: object
+      properties:
+        name: { type: string }
+        slogan: { type: string }
+        established: { type: string }
+        address: { type: string }
+        whatsappNumber: { type: string }
+        secondaryPhone: { type: string }
+        email: { type: string }
+        mission: { type: string }
+        vision: { type: string }
+        aboutStory: { type: string }
+        facebookUrl: { type: ["string", "null"] }
+        instagramUrl: { type: ["string", "null"] }
+        tiktokUrl: { type: ["string", "null"] }
+        brochureUrl: { type: ["string", "null"] }
+
+    Product:
+      type: object
+      required:
+        - id
+        - slug
+        - name
+        - description
+        - applications
+        - benefits
+        - technicalInfo
+        - installationInfo
+        - imageUrl
+        - createdAt
+      properties:
+        id: { type: integer }
+        slug: { type: string }
+        name: { type: string }
+        description: { type: string }
+        applications: { type: string }
+        benefits: { type: string }
+        technicalInfo: { type: string }
+        installationInfo: { type: string }
+        imageUrl: { type: string }
+        createdAt: { type: string, format: date-time }
+
+    ProductInput:
+      type: object
+      required: [slug, name, description, applications, benefits, technicalInfo, installationInfo, imageUrl]
+      properties:
+        slug: { type: string }
+        name: { type: string }
+        description: { type: string }
+        applications: { type: string }
+        benefits: { type: string }
+        technicalInfo: { type: string }
+        installationInfo: { type: string }
+        imageUrl: { type: string }
+
+    ProductUpdate:
+      type: object
+      properties:
+        slug: { type: string }
+        name: { type: string }
+        description: { type: string }
+        applications: { type: string }
+        benefits: { type: string }
+        technicalInfo: { type: string }
+        installationInfo: { type: string }
+        imageUrl: { type: string }
+
+    Project:
+      type: object
+      required:
+        - id
+        - name
+        - location
+        - category
+        - productsSupplied
+        - description
+        - completionDate
+        - imageUrl
+        - createdAt
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        location: { type: string }
+        category:
+          type: string
+          enum: [Residential, Commercial, Institutional, Large Construction]
+        productsSupplied: { type: string }
+        description: { type: string }
+        completionDate: { type: string }
+        imageUrl: { type: string }
+        createdAt: { type: string, format: date-time }
+
+    ProjectInput:
+      type: object
+      required: [name, location, category, productsSupplied, description, completionDate, imageUrl]
+      properties:
+        name: { type: string }
+        location: { type: string }
+        category:
+          type: string
+          enum: [Residential, Commercial, Institutional, Large Construction]
+        productsSupplied: { type: string }
+        description: { type: string }
+        completionDate: { type: string }
+        imageUrl: { type: string }
+
+    ProjectUpdate:
+      type: object
+      properties:
+        name: { type: string }
+        location: { type: string }
+        category:
+          type: string
+          enum: [Residential, Commercial, Institutional, Large Construction]
+        productsSupplied: { type: string }
+        description: { type: string }
+        completionDate: { type: string }
+        imageUrl: { type: string }
+
+    TeamMember:
+      type: object
+      required: [id, name, role, description, photoUrl, createdAt]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        role: { type: string }
+        description: { type: string }
+        photoUrl: { type: string }
+        createdAt: { type: string, format: date-time }
+
+    TeamMemberInput:
+      type: object
+      required: [name, role, description, photoUrl]
+      properties:
+        name: { type: string }
+        role: { type: string }
+        description: { type: string }
+        photoUrl: { type: string }
+
+    TeamMemberUpdate:
+      type: object
+      properties:
+        name: { type: string }
+        role: { type: string }
+        description: { type: string }
+        photoUrl: { type: string }
+
+    Testimonial:
+      type: object
+      required: [id, customerName, companyName, review, rating, photoUrl, createdAt]
+      properties:
+        id: { type: integer }
+        customerName: { type: string }
+        companyName: { type: string }
+        review: { type: string }
+        rating: { type: integer, minimum: 1, maximum: 5 }
+        photoUrl: { type: ["string", "null"] }
+        createdAt: { type: string, format: date-time }
+
+    TestimonialInput:
+      type: object
+      required: [customerName, companyName, review, rating]
+      properties:
+        customerName: { type: string }
+        companyName: { type: string }
+        review: { type: string }
+        rating: { type: integer, minimum: 1, maximum: 5 }
+        photoUrl: { type: ["string", "null"] }
+
+    TestimonialUpdate:
+      type: object
+      properties:
+        customerName: { type: string }
+        companyName: { type: string }
+        review: { type: string }
+        rating: { type: integer, minimum: 1, maximum: 5 }
+        photoUrl: { type: ["string", "null"] }
+
+    Certification:
+      type: object
+      required: [id, name, description, imageUrl, createdAt]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        description: { type: string }
+        imageUrl: { type: string }
+        createdAt: { type: string, format: date-time }
+
+    CertificationInput:
+      type: object
+      required: [name, description, imageUrl]
+      properties:
+        name: { type: string }
+        description: { type: string }
+        imageUrl: { type: string }
+
+    QuoteRequest:
+      type: object
+      required: [id, name, phone, productInterest, message, createdAt]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        phone: { type: string }
+        email: { type: ["string", "null"] }
+        productInterest: { type: ["string", "null"] }
+        message: { type: string }
+        createdAt: { type: string, format: date-time }
+
+    QuoteRequestInput:
+      type: object
+      required: [name, phone, message]
+      properties:
+        name: { type: string }
+        phone: { type: string }
+        email: { type: ["string", "null"] }
+        productInterest: { type: ["string", "null"] }
+        message: { type: string }

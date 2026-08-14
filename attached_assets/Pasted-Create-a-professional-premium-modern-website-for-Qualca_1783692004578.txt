@@ -1,0 +1,484 @@
+Create a professional, premium modern website for **Qualcap Beams & Blocks**, a Kenyan precast concrete manufacturing company.
+
+## Company Information
+
+**Company Name:** Qualcap Beams & Blocks
+**Slogan:** Quality You Can Depend On
+**Established:** 2025
+
+**Location:**
+Mugumo Road, near Kamiti Prisons, Kiambu County, Kenya
+
+**Service Coverage:** Nationwide delivery across Kenya
+
+**Main Products:**
+
+* T-Beams
+* Hollow Blocks
+
+**Main Contact Numbers:**
+
+* WhatsApp & Quote Requests: 0722495778
+* Additional Contact Number: 0793600421
+
+**Email:** Add placeholder (to be updated later)
+
+**Website Language:** English only
+
+---
+
+# Brand Identity
+
+Design the website to make Qualcap look like an internationally recognized construction materials company based in Kenya.
+
+Brand personality:
+
+* Professional
+* Reliable
+* Strong
+* Forward-thinking
+* Customer-focused
+
+The website should communicate:
+"Building the Future with Quality Precast Solutions"
+
+The design should combine:
+
+**Modern Corporate + Industrial Strength + Premium International Feel**
+
+Use a color palette inspired by global construction companies:
+
+* Deep Navy Blue (primary)
+* Concrete Grey (secondary)
+* White (clean backgrounds)
+* Safety Orange accents for buttons and highlights
+* Steel/Silver accents where appropriate
+
+The website should feel:
+
+* Professional
+* Trustworthy
+* Engineering-focused
+* Modern
+* Premium but practical
+
+---
+
+# Homepage
+
+Create a powerful homepage hero section with:
+
+Headline:
+**Building the Future with Quality Precast Solutions**
+
+Supporting text:
+Qualcap Beams & Blocks delivers high-quality T-Beams and Hollow Blocks designed for modern construction projects. Through reliable manufacturing, professional support, and dependable service, we provide precast solutions that help build stronger structures across Kenya.
+
+Buttons:
+
+* Request a Quote
+* Contact Us
+* Explore Products
+
+Use high-quality images instead of video backgrounds.
+
+Use:
+
+* Factory images
+* Product images
+* Installation photos
+* Completed projects
+
+---
+
+# Website Pages
+
+## 1. Home
+
+Include:
+
+* Hero section
+* Products preview
+* Why Choose Qualcap
+* Why Precast section
+* Quality Assurance preview
+* Projects preview
+* Customer testimonials
+* Contact call-to-action
+
+---
+
+# 2. About Us
+
+Create a professional company story:
+
+Qualcap Beams & Blocks was established with the vision of contributing to the evolution of Kenya's construction industry through modern precast concrete solutions.
+
+Explain that precast construction represents the next step in construction because it provides:
+
+* Faster construction
+* Better efficiency
+* Consistent quality
+* Reduced waste
+* Reliable performance
+* Modern building solutions
+
+Mission:
+
+"To manufacture high-quality precast concrete solutions that deliver strength, reliability, and value to Kenya's construction industry while providing exceptional service, innovation, and dependable support to every client."
+
+Vision:
+
+"To become one of Africa's leading precast concrete manufacturers, recognized for superior quality, engineering excellence, and trusted construction solutions that shape stronger communities."
+
+---
+
+# 3. Products
+
+Create a products overview page with detailed product pages.
+
+Products:
+
+## T-Beams
+
+Include:
+
+* Product image
+* Description
+* Applications
+* Benefits
+* Technical information placeholder
+* Installation information
+* Request Quote button
+
+## Hollow Blocks
+
+Include:
+
+* Product image
+* Description
+* Applications
+* Benefits
+* Technical information placeholder
+* Installation information
+* Request Quote button
+
+Highlight:
+
+* Lightweight materials
+* Durable construction solutions
+* Reliability
+* Strength
+* Quality manufacturing
+
+Do not display prices.
+
+Instead:
+Use "Request a Quote" buttons.
+
+---
+
+# 4. Services
+
+Include:
+
+## Quotations
+
+Customers can request project quotations.
+
+## Delivery
+
+Qualcap provides nationwide delivery at an additional cost.
+
+## Installation Support
+
+Installation services are available at an additional cost.
+
+## Site Visits
+
+Qualcap conducts site visits to ensure products are properly installed and projects receive professional support.
+
+---
+
+# 5. Why Choose Qualcap
+
+Create a section highlighting:
+
+## Superior Product Quality
+
+Manufacturing durable T-Beams and Hollow Blocks designed for reliable construction performance.
+
+## Reliable Supply & Delivery
+
+Providing dependable nationwide supply solutions.
+
+## Professional Support
+
+Helping customers with quotations, installation guidance, and project advice.
+
+## Modern Precast Solutions
+
+Supporting the evolution of construction through efficient precast technology.
+
+## Customer Commitment
+
+Building long-term relationships through trust and reliability.
+
+---
+
+# 6. Why Precast Is The Future
+
+Create a short educational section:
+
+* Modern Construction Solution:
+  Precast concrete represents the evolution of construction by providing smarter and more efficient building methods.
+
+* Faster Project Completion:
+  Factory-produced components help reduce construction timelines.
+
+* Lightweight & Durable:
+  Precast products provide excellent strength while remaining easier to handle, transport, and install.
+
+* Consistent Quality:
+  Controlled manufacturing ensures reliable and uniform products.
+
+* Cost Efficiency:
+  Precast solutions optimize materials, labour, and project planning.
+
+---
+
+# 7. Quality Assurance
+
+Create a professional section:
+
+At Qualcap Beams & Blocks, quality is at the core of everything we manufacture.
+
+Include:
+
+* Premium raw materials
+* Controlled manufacturing process
+* Product inspection
+* Durability and strength focus
+* Customer confidence
+
+Add an editable certifications section for future updates.
+
+---
+
+# 8. Manufacturing Process
+
+Create a visual process timeline:
+
+1. Material Selection
+2. Production & Moulding
+3. Quality Inspection
+4. Curing & Finishing
+5. Delivery Ready
+
+Keep it visually attractive.
+
+---
+
+# 9. Projects Gallery
+
+Create a portfolio section.
+
+Allow projects to include:
+
+* Project name
+* Location
+* Products supplied
+* Description
+* Completion date
+* Images
+
+Categories:
+
+* Residential
+* Commercial
+* Institutional
+* Large construction projects
+
+---
+
+# 10. Our Team
+
+Include a "Meet Our Team" section.
+
+Allow:
+
+* Photos
+* Names
+* Roles
+* Professional descriptions
+
+Make it editable.
+
+---
+
+# 11. Testimonials
+
+Create:
+
+"What Our Clients Say"
+
+Allow:
+
+* Customer name
+* Company/project name
+* Review
+* Rating
+* Photo/logo
+
+Make testimonials editable.
+
+---
+
+# 12. Company Brochure
+
+Add:
+
+"Download Our Company Profile"
+
+Include downloadable PDF functionality.
+
+The brochure should contain:
+
+* Company introduction
+* Products
+* Services
+* Mission
+* Vision
+* Quality assurance
+* Projects
+* Contact details
+
+---
+
+# Contact System
+
+Make WhatsApp the main enquiry system.
+
+Create buttons:
+
+"Request a Quote on WhatsApp"
+
+Link directly to:
+0722495778
+
+Pre-filled message:
+
+"Hello Qualcap Beams & Blocks, I would like to request a quotation for your precast products. Please assist me."
+
+Display both phone numbers.
+
+---
+
+# Admin Dashboard
+
+Create an advanced CMS-style dashboard.
+
+The owner should be able to manage:
+
+* Website text
+* Products
+* Product images
+* Projects
+* Testimonials
+* Team members
+* Company information
+* Brochure
+* Social media links
+* Certifications
+
+Include analytics:
+
+* Visitors
+* Popular pages
+* Quote requests
+
+---
+
+# Social Media
+
+Include editable links for:
+
+* Facebook
+* Instagram
+* TikTok
+
+---
+
+# SEO Requirements
+
+Optimize the website for Google.
+
+SEO title:
+
+Qualcap Beams & Blocks | Quality Precast Concrete Solutions in Kenya
+
+Target keywords:
+
+* Precast concrete solutions Kenya
+* T-Beams suppliers Kenya
+* Hollow blocks manufacturers Kenya
+* Construction materials Kenya
+
+Include:
+
+* Meta descriptions
+* Image alt text
+* Fast loading
+* Mobile optimization
+* SEO-friendly structure
+
+---
+
+# Animation Style
+
+Use:
+
+Premium Modern + Clean Professional
+
+Include:
+
+* Smooth scrolling
+* Elegant transitions
+* Product hover effects
+* Animated sections
+* Professional interactions
+
+Avoid excessive effects.
+
+The website should feel like:
+
+"A world-class precast concrete manufacturer based in Kenya."
+
+---
+
+# Technical Requirements
+
+Build the website to be:
+
+* Fully responsive
+* Mobile friendly
+* Fast loading
+* Easy to update
+* Professional
+* Scalable for future growth
+
+Use placeholders where information is missing:
+
+* Email
+* Social media links
+* Certifications
+* Product specifications
+
+Use the official Qualcap Beams & Blocks logo provided by the company.
+
+Maintain logo proportions and branding across:
+
+* Header
+* Footer
+* Brochure
+* Website pages

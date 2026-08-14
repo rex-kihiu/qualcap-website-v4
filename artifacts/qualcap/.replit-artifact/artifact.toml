@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Qualcap Beams & Blocks"
+version = "1.0.0"
+id = "artifacts/qualcap"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25872
+
+[services.development]
+run = "pnpm --filter @workspace/qualcap run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/qualcap", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/qualcap/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25872"
+BASE_PATH = "/"
